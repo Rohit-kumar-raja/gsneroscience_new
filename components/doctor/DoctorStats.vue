@@ -1,35 +1,44 @@
 <script setup lang="ts">
-import { Star, Users, MessageSquare } from 'lucide-vue-next';
-import { Doctor } from '../../types.ts';
+import { User, Activity, Star } from 'lucide-vue-next';
+import type { Doctor } from '../../types';
 
-interface Props {
+defineProps<{
   doctor: Doctor;
-}
-defineProps<Props>();
+}>();
 </script>
 
 <template>
-  <div class="flex justify-between items-center py-6 mb-8 bg-white/60 backdrop-blur-md rounded-[2rem] border border-white shadow-sm px-1">
-    <div class="flex-1 flex flex-col items-center border-r border-slate-100">
-        <div class="flex items-center gap-1.5 mb-1 text-yellow-400">
-            <Star class="h-4 w-4 fill-current" />
-            <span class="text-base font-black text-slate-900">{{ doctor.rating }}</span>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-6 text-center">
+    <h2 class="text-2xl font-bold text-slate-900">{{ doctor.name }}</h2>
+    <p class="text-primary-600 font-semibold">{{ doctor.specialty }}</p>
+    
+    <div class="flex justify-center items-center gap-4 mt-4">
+      <!-- Patients Stat -->
+      <div class="text-center">
+        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-1 text-blue-600">
+          <User class="h-5 w-5" />
         </div>
-        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Rating</span>
-    </div>
-    <div class="flex-1 flex flex-col items-center border-r border-slate-100">
-        <div class="flex items-center gap-1.5 mb-1 text-primary-500">
-            <Users class="h-4 w-4" />
-            <span class="text-base font-black text-slate-900">{{ doctor.patients.toLocaleString() }}+</span>
+        <p class="text-xs text-slate-400 font-medium mt-1">Patients</p>
+        <p class="font-bold text-slate-700">{{ doctor.patients }}+</p>
+      </div>
+
+      <!-- Experience Stat -->
+      <div class="text-center">
+        <div class="bg-green-50 w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-1 text-green-600">
+          <Activity class="h-5 w-5" />
         </div>
-        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Patients</span>
-    </div>
-    <div class="flex-1 flex flex-col items-center">
-        <div class="flex items-center gap-1.5 mb-1 text-emerald-500">
-            <MessageSquare class="h-4 w-4" />
-            <span class="text-base font-black text-slate-900">{{ doctor.experience }} yrs</span>
+        <p class="text-xs text-slate-400 font-medium mt-1">Exp</p>
+        <p class="font-bold text-slate-700">{{ doctor.experience }} Yrs</p>
+      </div>
+
+      <!-- Rating Stat -->
+      <div class="text-center">
+        <div class="bg-yellow-50 w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-1 text-yellow-600">
+          <Star class="h-5 w-5 fill-current" />
         </div>
-        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Exp.</span>
+        <p class="text-xs text-slate-400 font-medium mt-1">Rating</p>
+        <p class="font-bold text-slate-700">{{ doctor.rating }}</p>
+      </div>
     </div>
   </div>
 </template>

@@ -1,42 +1,40 @@
-<script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import ConsultOptionCard from './ConsultOptionCard.vue';
+<script setup>
+import { useRouter } from 'vue-router'
+import { Video, Building2 } from 'lucide-vue-next'
+import ConsultOptionCard from './ConsultOptionCard.vue'
 
-const router = useRouter();
-const selectedMode = ref<'virtual' | 'in-person'>('in-person');
+const router = useRouter()
 
-const handleSearch = () => {
-  router.push({ path: '/doctors', state: { mode: selectedMode.value } });
-};
+const goToDoctors = (mode) => {
+  router.push({
+    path: '/doctors',
+    state: { mode } // Vue Router 4 supports history.state
+  })
+}
 </script>
 
 <template>
-  <div class="space-y-4">
-    <div class="flex justify-between items-center px-1">
-      <h3 class="font-bold text-primary-900 text-lg">Consultation Mode</h3>
-    </div>
-    <div class="flex gap-4">
-      <ConsultOptionCard 
-        type="in-person"
-        title="In-Person"
-        subtitle="Clinic Visit"
-        :active="selectedMode === 'in-person'"
-        @select="selectedMode = $event"
-      />
-      <ConsultOptionCard 
-        type="virtual"
+  <div>
+    <h3 class="font-bold text-slate-800 text-lg mb-3">
+      Consultation Mode
+    </h3>
+
+    <div class="flex gap-3">
+      <ConsultOptionCard
         title="Virtual"
-        subtitle="Video Call"
-        :active="selectedMode === 'virtual'"
-        @select="selectedMode = $event"
+        description="Video call with doctor"
+        :icon="Video"
+        colorClass="bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100"
+        @click="goToDoctors('virtual')"
+      />
+
+      <ConsultOptionCard
+        title="In-Person"
+        description="Visit Hospital"
+        :icon="Building2"
+        colorClass="bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100"
+        @click="goToDoctors('in-person')"
       />
     </div>
-    <button 
-      @click="handleSearch"
-      class="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold text-sm shadow-lg shadow-slate-900/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-    >
-      Find Available Specialists
-    </button>
   </div>
 </template>

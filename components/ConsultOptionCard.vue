@@ -1,39 +1,38 @@
 <script setup lang="ts">
-import { Building2, Video } from 'lucide-vue-next';
+import type { FunctionalComponent } from 'vue'
+import type { LucideIcon } from 'lucide-vue-next'
 
-interface Props {
-  type: 'virtual' | 'in-person';
-  title: string;
-  subtitle: string;
-  active?: boolean;
-}
+defineProps<{
+  title: string
+  description: string
+  icon: LucideIcon
+  colorClass: string
+}>()
 
-const props = defineProps<Props>();
-const emit = defineEmits(['select']);
+const emit = defineEmits<{
+  (e: 'click'): void
+}>()
 </script>
 
 <template>
-  <button 
-    @click="emit('select', props.type)"
-    :class="[
-      'flex-1 flex flex-col items-center p-4 rounded-3xl border-2 transition-all duration-300 relative group',
-      props.active 
-        ? 'bg-primary-500 border-primary-500 text-white shadow-xl shadow-primary-500/30' 
-        : 'bg-white border-slate-100 text-slate-600 hover:border-slate-200'
-    ]"
-  >
+  <button @click="emit('click')" class="flex-1 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm
+           flex items-center gap-4 active:scale-95 transition-transform
+           text-left group hover:border-primary-100">
     <div :class="[
-      'w-12 h-12 rounded-2xl flex items-center justify-center mb-3 transition-colors',
-      props.active ? 'bg-white/20' : 'bg-slate-50'
+      'w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-colors',
+      colorClass
     ]">
-      <Video v-if="props.type === 'virtual'" class="h-6 w-6" :class="props.active ? 'text-white' : 'text-primary-500'" />
-      <Building2 v-else class="h-6 w-6" :class="props.active ? 'text-white' : 'text-primary-500'" />
+      <component :is="icon" class="h-6 w-6" />
     </div>
-    <span class="text-xs font-black uppercase tracking-widest mb-1">{{ props.title }}</span>
-    <span class="text-[9px] font-bold opacity-60 uppercase">{{ props.subtitle }}</span>
-    
-    <div v-if="props.active" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-accent-400 rounded-full border-2 border-white flex items-center justify-center animate-bounce">
-       <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+
+    <div>
+      <h3 class="font-bold text-slate-900 text-sm
+               group-hover:text-primary-700 transition-colors">
+        {{ title }}
+      </h3>
+      <p class="text-xs text-slate-500 font-medium">
+        {{ description }}
+      </p>
     </div>
   </button>
 </template>
