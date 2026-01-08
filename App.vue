@@ -46,9 +46,11 @@ const onEmergency = () => {
 /* Global styles */
 #app {
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
-  align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
+  overflow: hidden;
 }
 </style>
